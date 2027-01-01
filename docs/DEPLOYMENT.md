@@ -38,7 +38,7 @@ The service is live at https://invoiceguard-smartdocs.onrender.com. All eight su
 - Verify `/health` returns ok, and `/` requires the reviewer login.
 - Log in and upload the clean sample and the exact duplicate. Compare against the source and check approval blocking. Verify an unrelated synthetic file is rejected.
 - Refresh and verify records persisted. Check the cloud logs do not expose credentials.
-- Add the confirmed live URL to README. Report actual results, not assumptions. If hosting fails, use the already verified local product and screen recording as permitted by the brief.
+- The README includes the live application URL and recorded demonstration. If the hosted application is temporarily unavailable, refer to the recording and documented local verification.
 
 Free web services may sleep/restart; expect cold starts. Render's filesystem is ephemeral; storing originals and structured data in the remote database preserves them across restarts. TiDB Starter has usage quotas and is MySQL-compatible, not identical to MySQL 8. The eight-fixture hosted UI workflow is verified; this does not establish production compatibility or load capacity. No real invoices, production credentials, or payments.
 

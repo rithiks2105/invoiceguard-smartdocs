@@ -1,6 +1,6 @@
 # Questions & Assumptions
 
-Status: draft for customer clarification. No answers have been received.
+These questions remain open for stakeholder clarification. The implementation uses the working assumptions below; no customer responses have been received.
 
 | Question for the council | Working assumption |
 |---|---|

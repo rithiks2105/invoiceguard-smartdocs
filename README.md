@@ -1,22 +1,38 @@
-# The Invoice That Almost Got Paid: Rithik S
+# The Invoice That Almost Got Paid — InvoiceGuard
 
-**Local and hosted prototype verified on eight synthetic invoice fixtures. [Live demo](https://invoiceguard-smartdocs.onrender.com). Demo video pending.**
+**SmartDocs Challenge | Rithik S**
 
-## The problem, in my words
+InvoiceGuard is an AI-assisted invoice verification prototype designed to help council accounts staff extract, validate and review invoice data before recording an approval.
 
-Council clerks need reliable structured invoice data without retyping every document. Extraction alone is not enough: the workflow must expose missing or inconsistent information, catch repeat submissions and require a human to compare the results with the original. This prototype records approvals, not payments.
+- [Recorded demonstration](https://drive.google.com/file/d/1lR1uWZDpaVADfBQHYKZQnYa1qi1bQ51a/view?usp=drive_link)
+- [Live application](https://invoiceguard-smartdocs.onrender.com)
+- [Verification log](docs/VERIFICATION_LOG.md) — eight synthetic invoice scenarios and 22 passing automated tests
 
-## Questions I asked (and the answers), and questions I'd still ask
+The implementation, local testing and hosted demonstration are complete. The hosted application requires reviewer credentials, which are provided separately. No real invoices or payments are involved.
 
-See [Questions and Assumptions](docs/QUESTIONS_AND_ASSUMPTIONS.md). No customer answers have been received or claimed in this draft.
+## Problem statement
 
-## Assumptions I made
+Council accounts staff need reliable structured invoice data without manually re-entering every document. The verification process must also identify missing information, inconsistent amounts and duplicate submissions. InvoiceGuard combines AI-assisted extraction with deterministic validation and a mandatory comparison against the source document. The application records approval decisions; it does not initiate payments.
 
-English invoices, one invoice per upload, PDF/JPEG/PNG up to 8 MB, simple quantity/unit-price lines and subtotal + tax = total. The demo uses fictional data only, has a single local clerk and does not connect to a payment system.
+## Requirements clarification
 
-## What I built and how to run it
+The [requirements clarification and assumptions](docs/QUESTIONS_AND_ASSUMPTIONS.md) document records the questions that would be raised with council stakeholders and the working assumptions used for implementation. No customer responses were received.
 
-A React/Vite frontend and Spring Boot 4.0.3 (Java 17) REST API, with MySQL 8 and Spring Data JPA/Hibernate. The backend sends a small document directly to a configurable Gemini multimodal model, parses JSON to typed Java records and independently validates data using BigDecimal. Original documents and original/current extraction values are stored in MySQL. The clerk can edit fields, see warnings next to affected fields, rotate scanned previews without changing the stored document, revalidate and confirm approval. A SHA-256 file fingerprint and normalized supplier/invoice fingerprint detect repeats; unique approval keys protect against simultaneous duplicate approvals.
+## Scope and assumptions
+
+The prototype supports English-language invoices in PDF, JPEG and PNG formats, with a maximum file size of 8 MB and one invoice per upload. Validation assumes simple quantity and unit-price line items and a subtotal plus tax equal to the invoice total. The workflow uses fictional data, a single local reviewer role and no payment integration.
+
+## Implementation and local setup
+
+The application consists of a React/Vite frontend and a Spring Boot 4.0.3 (Java 17) REST API, backed by MySQL 8 through Spring Data JPA and Hibernate. The backend sends a small document directly to a configurable Gemini multimodal model, parses JSON to typed Java records and independently validates data using BigDecimal. Original documents and original/current extraction values are stored in MySQL. The clerk can edit fields, see warnings next to affected fields, rotate scanned previews without changing the stored document, revalidate and confirm approval. A SHA-256 file fingerprint and a normalized supplier/invoice fingerprint identify repeat submissions. Unique approval keys provide a database-level safeguard against duplicate approvals.
+
+The processing workflow is:
+
+1. Upload and preserve the original document.
+2. Extract printed values into a structured JSON representation using Gemini.
+3. Validate required fields, monetary calculations, dates and duplicate identifiers in Java.
+4. Present the original document alongside the extracted values for review and correction.
+5. Record approval only after validation and explicit reviewer confirmation.
 
 ### Prerequisites
 
@@ -72,7 +88,7 @@ export GEMINI_MODEL=gemini-3.5-flash-lite
 mvn spring-boot:run
 ```
 
-If using a pre-existing MySQL server rather than Docker, change DB_URL to its port (usually 3306). Enter the same DB_PASSWORD used when initializing the container. The read commands shown use zsh (macOS). Set a different model name if your account lists a different compatible model. Do not commit keys, passwords or real invoices; shell environment variables are used rather than hardcoded secrets. Without a working API key, uploads are explicitly marked extraction failed and can be manually reviewed; there is no fake AI output.
+If using a pre-existing MySQL server rather than Docker, change DB_URL to its port (usually 3306). Enter the same DB_PASSWORD used when initializing the container. The read commands shown use zsh (macOS). Set a different model name if your account lists a different compatible model. Credentials are supplied through environment variables rather than committed to the repository. If AI extraction is unavailable, the application reports the failure and permits retry or manual review without substituting fabricated values. Do not commit credentials or real invoices.
 
 ### Frontend (terminal 2)
 
@@ -100,18 +116,53 @@ See [Deployment guide](docs/DEPLOYMENT.md). The Dockerfile packages the React bu
 
 AI API reference: https://ai.google.dev/api/generate-content and https://ai.google.dev/gemini-api/docs/document-processing
 
-## How I checked it works
+## Verification and testing
 
-See [Verification Log](docs/VERIFICATION_LOG.md). Source and test compilation, 16 directly executed JUnit test methods (including 5 mocked service workflow tests), and the frontend production build passed. Standard `mvn test` also passed all 16 tests with zero failures, errors or skips on 1 January 2027. The eight fictional sample documents are in sample-invoices with expected data. All eight ultimately produced correct invoice fields (including the expected null invoice number; the exact duplicate reused extraction). Two documents initially failed extraction and recovered after retry/model change. Both duplicate cases were blocked; inconsistent total, missing number and invalid date were flagged. The multipage and rotated scan extracted correctly, with a conservative note on the multipage PDF. The actual final local API responses and verification notes are in docs. After correcting a hosted fixture allowlist error and adding regression tests, Maven Surefire passed **22 tests** with zero failures, errors or skips. Hosted screenshots show all eight fixtures processed, two synthetic records approved and six needing attention (including two duplicates). Records remained after a redeploy. These hosted results are UI evidence, not independently captured cloud API responses. Run `mvn test` in backend.
+The [verification log](docs/VERIFICATION_LOG.md) documents the local API checks, hosted UI observations, initial failures and corrective changes. Java compilation and the frontend production build passed. The final Maven Surefire regression run reported **22 tests, 0 failures, 0 errors and 0 skipped**.
 
-## How I used AI tools
+| Test category | Cases |
+|---|---:|
+| Validation and normalization | 11 |
+| Invoice service workflows | 5 |
+| Hosted demonstration policy | 6 |
+| Total | 22 |
 
-ChatGPT helped plan scope, inspect the local toolchain, generate source code and test fixtures, troubleshoot extraction and deployment failures, and check compilation/builds. I ran the local workflow and Maven tests, configured the hosting and database accounts and credentials, and manually exercised the eight synthetic scenarios on the hosted application. I am reviewing the implementation and preparing to explain its design decisions. The AI conversation transcript is to be supplied separately if required by the submission instructions.
+All eight bundled synthetic invoices were exercised locally and on the hosted application:
 
-## What I'd do next with more time
+| Sample | Observed outcome |
+|---|---|
+| Clean invoice | Approved after human verification |
+| Exact duplicate | Duplicate detected; approval blocked |
+| Reformatted duplicate | Duplicate detected using normalized business identifiers |
+| Incorrect total | Arithmetic discrepancy flagged |
+| Missing invoice number | Required-field warning; no number invented |
+| Conflicting dates | Earlier due date flagged |
+| Multi-page PDF | Values from both pages extracted; review note retained |
+| Rotated, low-resolution scan | Values extracted and hosted record approved after review |
 
-Obtain council answers, integrate supplier IDs and purchase orders, add audit events, improve duplicate matching and review permissions, protect document storage and strengthen the controlled demo for production use. Measure field-level extraction accuracy on a representative approved test set.
+Two documents initially encountered extraction failures and recovered after retry or a model change. A hosted fixture allowlist error was corrected and covered by regression testing. The final hosted dashboard showed eight records, two approved and six requiring attention; existing records remained after a redeploy.
 
-## Demo: <link to a 3–5 minute video>
+These results demonstrate the tested workflows, not general extraction accuracy or production capacity. Hosted results are based on UI evidence; local API checks are documented separately.
 
-Pending video recording; local and hosted fixture testing is complete.
+To execute the automated tests:
+
+```bash
+cd backend
+mvn test
+```
+
+## Use of AI in development
+
+ChatGPT assisted with requirements planning, toolchain inspection, implementation, test fixture generation, debugging and deployment troubleshooting. I configured the local and hosted environments, managed credentials privately, executed the local workflow and Maven tests, manually verified the eight hosted scenarios, and reviewed the implementation and its design decisions. The recorded demonstration presents the completed workflow. AI-generated extraction is treated as untrusted input; validation and approval remain explicit application responsibilities.
+
+## Future improvements
+
+With additional time, I would prioritize evaluation on a larger, authorized set of unseen invoice layouts; calibrated extraction confidence; improved duplicate matching using verified supplier identifiers and fuzzy matching; and purchase-order reconciliation. Further production-readiness improvements would include individual reviewer roles, detailed audit events, secure document storage, asynchronous processing and integration/end-to-end testing. These are proposed extensions, not implemented features.
+
+## Demonstration
+
+[Watch the recorded project demonstration on Google Drive](https://drive.google.com/file/d/1lR1uWZDpaVADfBQHYKZQnYa1qi1bQ51a/view?usp=drive_link).
+
+[Open the deployed InvoiceGuard application](https://invoiceguard-smartdocs.onrender.com).
+
+The hosted service is a restricted synthetic-data demonstration with shared reviewer access. The recording provides a walkthrough without requiring an additional upload or modification of the shared demonstration records.
