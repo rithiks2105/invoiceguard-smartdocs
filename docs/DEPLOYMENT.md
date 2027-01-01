@@ -28,7 +28,11 @@ This is a constrained review prototype, not a production payment system. Local D
 
 Render sets PORT; the container listens on all interfaces. Do not override the host binding. The browser user is `reviewer`; give the demo access password to the hiring team privately (not in this GitHub repository). Only the seven distinct supplied document hashes are accepted, covering all eight sample filenames. The process limits uploads/retries to 40 per instance lifetime; restarts reset this guard, and provider quotas still apply. Demo approval/edit history is shared across reviewers. Never type actual supplier details into it.
 
-## 3. Verify before submission
+## 3. Live deployment and verification
+
+The service is live at https://invoiceguard-smartdocs.onrender.com. All eight supplied fixtures were exercised on 1 January 2027. The final hosted screenshot shows 8 total records, 6 needing attention and 2 approved. Previous records persisted across the redeploy. See [Verification Log](VERIFICATION_LOG.md) for observed results and remaining checks.
+
+### Verification checklist
 
 - Check deploy logs: successful application startup, database connection, health checks.
 - Verify `/health` returns ok, and `/` requires the reviewer login.
@@ -36,6 +40,6 @@ Render sets PORT; the container listens on all interfaces. Do not override the h
 - Refresh and verify records persisted. Check the cloud logs do not expose credentials.
 - Add the confirmed live URL to README. Report actual results, not assumptions. If hosting fails, use the already verified local product and screen recording as permitted by the brief.
 
-Free web services may sleep/restart; expect cold starts. Render's filesystem is ephemeral; storing originals and structured data in the remote database preserves them across restarts. TiDB Starter has usage quotas and is MySQL-compatible, not identical to MySQL 8. Cloud integration remains unverified until deployed. No real invoices, production credentials, or payments.
+Free web services may sleep/restart; expect cold starts. Render's filesystem is ephemeral; storing originals and structured data in the remote database preserves them across restarts. TiDB Starter has usage quotas and is MySQL-compatible, not identical to MySQL 8. The eight-fixture hosted UI workflow is verified; this does not establish production compatibility or load capacity. No real invoices, production credentials, or payments.
 
 References: https://render.com/docs/free · https://render.com/docs/docker · https://docs.pingcap.com/tidbcloud/serverless-limitations/ · https://docs.pingcap.com/tidbcloud/mysql-compatibility/

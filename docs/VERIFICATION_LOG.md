@@ -64,6 +64,17 @@ Render Free Docker service deployed at https://invoiceguard-smartdocs.onrender.c
 |---|---|
 | 01-clean.pdf | All eight header fields and both line items matched; synthetic disclaimer required acknowledgment. Approved record #1 after review. |
 | 02-exact-duplicate.pdf | DUPLICATE, matched existing invoice #1, UI reported approval blocked. |
-| 03-duplicate-reformatted.pdf, initial attempt | Hosted upload rejected by synthetic-only allowlist before AI extraction. A manually copied SHA-256 string omitted characters; verified against both local fixture and committed Git bytes. Corrected the string and added a regression test checking all eight supplied filenames. Cloud retest pending. |
+| 03-duplicate-reformatted.pdf, initial attempt | Hosted upload rejected by synthetic-only allowlist before AI extraction. A manually copied SHA-256 string omitted characters; verified against both local fixture and committed Git bytes. Corrected the string and added a regression test checking all eight supplied filenames. Fixed in commit 6dd976a and redeployed. |
 
-Regression: Maven Surefire passed 22 tests, zero failures/errors/skips, with the Mockito agent explicitly supplied in the restricted execution environment. Remaining hosted scenarios and persistence are pending.
+| 03-duplicate-reformatted.pdf, after redeploy | All fields and both lines extracted; printed number inv 1042 preserved; DUPLICATE shown. Existing records #1 and #2 retained. |
+| 04-total-mismatch.pdf | River Maintenance RM-302; printed total 750 GBP retained, Java warning 600 + 120 = 720, not 750. Needs review, unapproved. |
+| 05-missing-number.pdf | Civic Equipment; missing invoice number left blank, required-field warning, Needs review, unapproved. |
+| 06-date-conflict.pdf | Park Services PS-088; due date 1 December 2026 precedes issue date 20 December 2026. Needs review, unapproved. |
+| 07-multipage.pdf | Bridge Repairs BR-220; both line items from two pages and total 720 GBP extracted; AI note about two pages; Needs review. |
+| 08-low-resolution-scan.jpg | Harbour Cleaning HC-991; 3 × 80 = 240 GBP, tax 48, total 288. Rotated image extracted correctly; approved after human review. |
+| Final dashboard | 8 total, 6 needs attention, 0 ready, 2 approved. |
+| Persistence across redeploy | Existing two records remained after deployment of the allowlist fix; new uploads worked. |
+
+Regression: Maven Surefire passed 22 tests, zero failures/errors/skips, with the Mockito agent explicitly supplied in the restricted execution environment.
+
+Not independently verified on the hosted service: direct API approval rejection, unauthenticated access/health responses, rejection of an unrelated synthetic file, concurrent review, and persistence of newly uploaded records across another restart. Local API checks above remain separate. The eight-file sample is not a general extraction accuracy benchmark.

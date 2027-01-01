@@ -1,6 +1,6 @@
 # The Invoice That Almost Got Paid: Rithik S
 
-**Local prototype verified on eight synthetic invoice fixtures. Deployment and demo video pending.**
+**Local and hosted prototype verified on eight synthetic invoice fixtures. [Live demo](https://invoiceguard-smartdocs.onrender.com). Demo video pending.**
 
 ## The problem, in my words
 
@@ -86,12 +86,13 @@ Open http://127.0.0.1:5173. The Vite development server proxies API requests to 
 
 ### Hosted deployment
 
-See [Deployment guide](docs/DEPLOYMENT.md). The Dockerfile packages the React build and Spring Boot into one service; the proposed Render Free deployment uses a separate TiDB Cloud Starter MySQL-compatible database. The hosted mode requires a reviewer password and accepts only the bundled synthetic fixture hashes, with a limited upload/retry budget. Cloud deployment is pending verification.
+See [Deployment guide](docs/DEPLOYMENT.md). The Dockerfile packages the React build and Spring Boot into one service; the live Render Free service uses a separate TiDB Cloud Starter MySQL-compatible database. Open https://invoiceguard-smartdocs.onrender.com and sign in as `reviewer` using the password provided privately to the hiring team. The hosted mode accepts only the bundled synthetic fixture hashes, with a limited upload/retry budget and shared demo state. Free hosting may take a minute or more to wake up. All eight hosted scenarios were exercised; see the verification log for screenshot-based evidence.
 
 ### Design choices and limitations
 
 - Distinguish missing/uncertain extraction from validation failure, and never equate an AI answer with a verified invoice. AI output is untrusted, and a clerk must confirm the source.
 - Exact file and normalized supplier/invoice keys are deterministic, but not a full supplier master or fuzzy matching system. Different spellings, corrected numbering or reused numbers can cause missed or false matches. Repeated-file approval is guarded by a database uniqueness constraint. Original extracted and current business keys are checked against existing invoices so simply editing a detected duplicate number does not hide the original match. This may conservatively block misread original identifiers; no override is implemented.
+- Refresh queue reloads the invoice list and dashboard counts without replacing the selected invoice or its unsaved edits. It is not a fresh extraction or a reset; another reviewer’s changes to the selected record may require reselection.
 - The prototype uses a single invoice table with JSON snapshots for line items rather than a full normalized accounting schema. This keeps scope small and preserves the source extraction. Original extraction and current values plus timestamps are retained; there is not yet a complete per-field audit trail.
 - Assumes two decimal monetary precision with a one-cent discrepancy tolerance. Freight, discounts, tax-inclusive pricing, credits, mixed currencies and PO/receipt reconciliation need more business rules.
 - Local mode has no authentication and is loopback-only by default. Optional hosted demo mode uses shared reviewer authentication and synthetic fixture restriction, not production identity or access control. No malware scanning, retention policy, background processing or production-grade storage. Do not expose real invoices or credentials.
@@ -101,16 +102,16 @@ AI API reference: https://ai.google.dev/api/generate-content and https://ai.goog
 
 ## How I checked it works
 
-See [Verification Log](docs/VERIFICATION_LOG.md). Source and test compilation, 16 directly executed JUnit test methods (including 5 mocked service workflow tests), and the frontend production build passed. Standard `mvn test` also passed all 16 tests with zero failures, errors or skips on 1 January 2027. The eight fictional sample documents are in sample-invoices with expected data. All eight ultimately produced correct invoice fields (including the expected null invoice number; the exact duplicate reused extraction). Two documents initially failed extraction and recovered after retry/model change. Both duplicate cases were blocked; inconsistent total, missing number and invalid date were flagged. The multipage and rotated scan extracted correctly, with a conservative note on the multipage PDF. The actual final API responses and verification notes are in docs. Run `mvn test` in backend.
+See [Verification Log](docs/VERIFICATION_LOG.md). Source and test compilation, 16 directly executed JUnit test methods (including 5 mocked service workflow tests), and the frontend production build passed. Standard `mvn test` also passed all 16 tests with zero failures, errors or skips on 1 January 2027. The eight fictional sample documents are in sample-invoices with expected data. All eight ultimately produced correct invoice fields (including the expected null invoice number; the exact duplicate reused extraction). Two documents initially failed extraction and recovered after retry/model change. Both duplicate cases were blocked; inconsistent total, missing number and invalid date were flagged. The multipage and rotated scan extracted correctly, with a conservative note on the multipage PDF. The actual final local API responses and verification notes are in docs. After correcting a hosted fixture allowlist error and adding regression tests, Maven Surefire passed **22 tests** with zero failures, errors or skips. Hosted screenshots show all eight fixtures processed, two synthetic records approved and six needing attention (including two duplicates). Records remained after a redeploy. These hosted results are UI evidence, not independently captured cloud API responses. Run `mvn test` in backend.
 
 ## How I used AI tools
 
-ChatGPT helped plan scope, inspect the local toolchain, generate initial source and test fixtures, and check compilation/builds. I will inspect the code, execute the workflow, record actual test results and attach the conversation transcript. This section must be updated to describe my actual review and any subsequent changes before submission.
+ChatGPT helped plan scope, inspect the local toolchain, generate source code and test fixtures, troubleshoot extraction and deployment failures, and check compilation/builds. I ran the local workflow and Maven tests, configured the hosting and database accounts and credentials, and manually exercised the eight synthetic scenarios on the hosted application. I am reviewing the implementation and preparing to explain its design decisions. The AI conversation transcript is to be supplied separately if required by the submission instructions.
 
 ## What I'd do next with more time
 
-Obtain council answers, integrate supplier IDs and purchase orders, add audit events, improve duplicate matching and review permissions, protect document storage and provide a controlled deployment. Measure field-level extraction accuracy on a representative approved test set.
+Obtain council answers, integrate supplier IDs and purchase orders, add audit events, improve duplicate matching and review permissions, protect document storage and strengthen the controlled demo for production use. Measure field-level extraction accuracy on a representative approved test set.
 
 ## Demo: <link to a 3–5 minute video>
 
-Pending video recording; local end-to-end test is complete.
+Pending video recording; local and hosted fixture testing is complete.
