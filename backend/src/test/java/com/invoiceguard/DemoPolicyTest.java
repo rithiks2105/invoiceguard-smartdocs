@@ -40,6 +40,21 @@ class DemoPolicyTest {
         for(int i=0;i<38;i++) policy.checkAttempt();
         assertEquals(429,assertThrows(ResponseStatusException.class,policy::checkAttempt).getStatusCode().value());
     }
+    @Test void everyBundledInvoiceIsAllowed() throws Exception {
+        var policy = new DemoPolicy(true,PASSWORD);
+        Path directory = Path.of("../sample-invoices");
+        if (!Files.isDirectory(directory)) directory = Path.of("src/main/resources/static/samples");
+        // Explicitly check each fixture, including the differently formatted duplicate.
+        String[] names = {
+            "01-clean.pdf", "02-exact-duplicate.pdf", "03-duplicate-reformatted.pdf",
+            "04-total-mismatch.pdf", "05-missing-number.pdf", "06-date-conflict.pdf",
+            "07-multipage.pdf", "08-low-resolution-scan.jpg"
+        };
+        for (String name : names) {
+            byte[] bytes = Files.readAllBytes(directory.resolve(name));
+            assertDoesNotThrow(() -> policy.checkUpload(bytes), name);
+        }
+    }
     @Test void localModeIsUnchanged() {
         var policy = new DemoPolicy(false,"");
         assertDoesNotThrow(()->policy.checkUpload("another document".getBytes(StandardCharsets.UTF_8)));

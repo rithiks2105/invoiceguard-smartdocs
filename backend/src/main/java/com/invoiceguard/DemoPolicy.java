@@ -21,7 +21,7 @@ import org.springframework.http.HttpStatus;
 public class DemoPolicy extends OncePerRequestFilter {
     private static final Set<String> FIXTURES = Set.of(
         "6593c2b35fcbf7289475cd4e802e96bffd3af316a28cc5e818769fe2db9f57e9",
-        "f28203bdadad95aa30244edfcbc0c6190d2221e485c1c7106befc1f0",
+        "f28203bdadad95aa30244edfcbc0c6190d2221e485c1aaa92fc1c7106befc1f0",
         "320398cdc63b640b29be408a8f84ed7168196b3073fc34089ef6892c59138db9",
         "443ba033ba51d0a26d91c37cd6d4b241fb87e9e3c4ee041e849d8a69ebb445cc",
         "0614879f423a9cd45fd3fc7a166b0d8343cb40ed086294b7a143c0b3823bc38e",

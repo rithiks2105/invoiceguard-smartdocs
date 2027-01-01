@@ -55,3 +55,15 @@ The user uploaded the eight fixtures in numerical order, compared them with the 
 - Test a more varied corpus of real layouts under authorized data handling, unreadable scans, multi-currency, discounts, and credits.
 - AI notes are not calibrated confidence and may be missing or overly conservative (e.g. synthetic watermark or a two-page document).
 - No payment system integration: all approvals are fictional review records only.
+
+## Hosted verification (1 January 2027, IST)
+
+Render Free Docker service deployed at https://invoiceguard-smartdocs.onrender.com with a fresh TiDB Cloud Starter database and reviewer authentication. The first deploy failed because the demo password did not satisfy the minimum-length check; correcting the environment value resolved startup. Evidence here is the user's hosted UI screenshots, not independent cloud API responses.
+
+| Check | Observed result |
+|---|---|
+| 01-clean.pdf | All eight header fields and both line items matched; synthetic disclaimer required acknowledgment. Approved record #1 after review. |
+| 02-exact-duplicate.pdf | DUPLICATE, matched existing invoice #1, UI reported approval blocked. |
+| 03-duplicate-reformatted.pdf, initial attempt | Hosted upload rejected by synthetic-only allowlist before AI extraction. A manually copied SHA-256 string omitted characters; verified against both local fixture and committed Git bytes. Corrected the string and added a regression test checking all eight supplied filenames. Cloud retest pending. |
+
+Regression: Maven Surefire passed 22 tests, zero failures/errors/skips, with the Mockito agent explicitly supplied in the restricted execution environment. Remaining hosted scenarios and persistence are pending.
