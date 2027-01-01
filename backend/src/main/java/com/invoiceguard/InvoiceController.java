@@ -10,12 +10,13 @@ import java.util.*;
 @RequestMapping("/api/invoices")
 public class InvoiceController {
     private final InvoiceService service;
-    public InvoiceController(InvoiceService service){this.service=service;}
-    @PostMapping("/upload") public InvoiceService.View upload(@RequestParam("file") MultipartFile file)throws Exception{return service.upload(file);}
+    private final DemoPolicy demo;
+    public InvoiceController(InvoiceService service,DemoPolicy demo){this.service=service;this.demo=demo;}
+    @PostMapping("/upload") public InvoiceService.View upload(@RequestParam("file") MultipartFile file)throws Exception{demo.checkUpload(file.getBytes());return service.upload(file);}
     @GetMapping public List<InvoiceService.View> list(){return service.list();}
     @GetMapping("/{id}") public InvoiceService.View get(@PathVariable long id){return service.get(id);}
     @PutMapping("/{id}") public InvoiceService.View edit(@PathVariable long id,@RequestBody InvoiceService.Edit edit){return service.edit(id,edit);}
-    @PostMapping("/{id}/retry-extraction") public InvoiceService.View retry(@PathVariable long id,@RequestBody InvoiceService.Edit request){return service.retry(id,request.version());}
+    @PostMapping("/{id}/retry-extraction") public InvoiceService.View retry(@PathVariable long id,@RequestBody InvoiceService.Edit request){demo.checkAttempt();return service.retry(id,request.version());}
     @PostMapping("/{id}/approve") public InvoiceService.View approve(@PathVariable long id,@RequestBody InvoiceService.Approval approval){return service.approve(id,approval);}
     @GetMapping("/{id}/document") public ResponseEntity<byte[]> document(@PathVariable long id){
         Invoice i=service.document(id);

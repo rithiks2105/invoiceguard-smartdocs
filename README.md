@@ -84,13 +84,17 @@ npm run dev
 
 Open http://127.0.0.1:5173. The Vite development server proxies API requests to port 8081. Start with the clean file in sample-invoices, check the original and extracted fields, then upload the duplicate.
 
+### Hosted deployment
+
+See [Deployment guide](docs/DEPLOYMENT.md). The Dockerfile packages the React build and Spring Boot into one service; the proposed Render Free deployment uses a separate TiDB Cloud Starter MySQL-compatible database. The hosted mode requires a reviewer password and accepts only the bundled synthetic fixture hashes, with a limited upload/retry budget. Cloud deployment is pending verification.
+
 ### Design choices and limitations
 
 - Distinguish missing/uncertain extraction from validation failure, and never equate an AI answer with a verified invoice. AI output is untrusted, and a clerk must confirm the source.
 - Exact file and normalized supplier/invoice keys are deterministic, but not a full supplier master or fuzzy matching system. Different spellings, corrected numbering or reused numbers can cause missed or false matches. Repeated-file approval is guarded by a database uniqueness constraint. Original extracted and current business keys are checked against existing invoices so simply editing a detected duplicate number does not hide the original match. This may conservatively block misread original identifiers; no override is implemented.
 - The prototype uses a single invoice table with JSON snapshots for line items rather than a full normalized accounting schema. This keeps scope small and preserves the source extraction. Original extraction and current values plus timestamps are retained; there is not yet a complete per-field audit trail.
 - Assumes two decimal monetary precision with a one-cent discrepancy tolerance. Freight, discounts, tax-inclusive pricing, credits, mixed currencies and PO/receipt reconciliation need more business rules.
-- No authentication, authorization, malware scanning, retention policy, background processing or production-grade storage. Loopback-only by default. Do not expose publicly with real invoices or credentials.
+- Local mode has no authentication and is loopback-only by default. Optional hosted demo mode uses shared reviewer authentication and synthetic fixture restriction, not production identity or access control. No malware scanning, retention policy, background processing or production-grade storage. Do not expose real invoices or credentials.
 - The original Gemini 3.8 Flash worked on multiple fixtures but experienced timeouts and HTTP 503. The default was changed to Gemini 3.5 Flash-Lite for lower-latency extraction; it successfully extracted the remaining four distinct fixtures, and the model remains configurable via GEMINI_MODEL. General model availability, rate limits and extraction accuracy across unseen documents remain unverified; never interpret the status as a guarantee of payment correctness.
 
 AI API reference: https://ai.google.dev/api/generate-content and https://ai.google.dev/gemini-api/docs/document-processing

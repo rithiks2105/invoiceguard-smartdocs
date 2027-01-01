@@ -44,7 +44,7 @@ function App(){
       <div className="queue">{list.filter(v=>filter==='ALL'||v.status===filter).map(v=><button key={v.id} className={'queue-item '+(selected?.id===v.id?'active':'')} disabled={busy} onClick={()=>run(async()=>select(await api('/'+v.id)))}>
         <strong>{v.data.vendorName||'Unnamed supplier'}</strong><span>{v.data.invoiceNumber||v.filename}</span><em className={'status '+v.status}>{labels[v.status]}</em>
       </button>)}</div>
-      <div className="sidefoot">Local prototype<br/>Use synthetic invoices only.</div>
+      <div className="sidefoot">Review prototype<br/>Use synthetic invoices only.{import.meta.env.VITE_HOSTED_DEMO==='true'&&<><br/><a style={{color:'#b8d5ff'}} href="https://github.com/rithiks2105/invoiceguard-smartdocs/tree/main/sample-invoices" target="_blank" rel="noreferrer">Download test invoices</a></>}</div>
     </aside>
     <main>
       <header><div><p className="eyebrow">ACCOUNTS PAYABLE</p><h1>Invoice verification</h1></div><button className="secondary" disabled={busy} onClick={()=>run(refresh)}>↻ Refresh queue</button></header>
