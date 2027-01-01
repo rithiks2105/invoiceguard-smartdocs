@@ -1,0 +1,547 @@
+[
+  {
+    "id": 1,
+    "filename": "01-clean.pdf",
+    "status": "APPROVED",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Metro Office Supplies",
+      "invoiceNumber": "INV-1042",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100,
+          "amount": 500
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50,
+          "amount": 100
+        }
+      ],
+      "subtotal": 600,
+      "tax": 120,
+      "total": 720,
+      "extractionNotes": []
+    },
+    "originalData": {
+      "vendorName": "Metro Office Supplies",
+      "invoiceNumber": "INV-1042",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5.0,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2.0,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'"
+      ]
+    },
+    "issues": []
+  },
+  {
+    "id": 2,
+    "filename": "02-exact-duplicate.pdf",
+    "status": "DUPLICATE",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Metro Office Supplies",
+      "invoiceNumber": "INV-1042",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5.0,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2.0,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'"
+      ]
+    },
+    "originalData": {
+      "vendorName": "Metro Office Supplies",
+      "invoiceNumber": "INV-1042",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5.0,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2.0,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'"
+      ]
+    },
+    "issues": [
+      {
+        "field": "extraction",
+        "message": "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "duplicate",
+        "message": "Matches existing invoice(s) [1]. Approval blocked.",
+        "severity": "BLOCK"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "filename": "03-duplicate-reformatted.pdf",
+    "status": "DUPLICATE",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Metro Office Supplies",
+      "invoiceNumber": "inv 1042",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5.0,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2.0,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'"
+      ]
+    },
+    "originalData": {
+      "vendorName": "Metro Office Supplies",
+      "invoiceNumber": "inv 1042",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5.0,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2.0,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'"
+      ]
+    },
+    "issues": [
+      {
+        "field": "extraction",
+        "message": "Document is marked as 'SYNTHETIC TEST DOCUMENT - NOT PAYABLE' and 'Fictional data for software verification only.'",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "duplicate",
+        "message": "Matches existing invoice(s) [1, 2]. Approval blocked.",
+        "severity": "BLOCK"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "filename": "04-total-mismatch.pdf",
+    "status": "NEEDS_REVIEW",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "River Maintenance",
+      "invoiceNumber": "RM-302",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 750.0,
+      "extractionNotes": [
+        "Document is marked as a synthetic test document - not payable.",
+        "Subtotal (600.00) plus Tax (120.00) does not match the printed Total (750.00)."
+      ]
+    },
+    "originalData": {
+      "vendorName": "River Maintenance",
+      "invoiceNumber": "RM-302",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 750.0,
+      "extractionNotes": [
+        "Document is marked as a synthetic test document - not payable.",
+        "Subtotal (600.00) plus Tax (120.00) does not match the printed Total (750.00)."
+      ]
+    },
+    "issues": [
+      {
+        "field": "total",
+        "message": "Subtotal plus tax is 720.0, not 750.0.",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "extraction",
+        "message": "Document is marked as a synthetic test document - not payable.",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "extraction",
+        "message": "Subtotal (600.00) plus Tax (120.00) does not match the printed Total (750.00).",
+        "severity": "REVIEW"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "filename": "05-missing-number.pdf",
+    "status": "NEEDS_REVIEW",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Civic Equipment",
+      "invoiceNumber": null,
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Invoice number is missing on the document.",
+        "Document marked as SYNTHETIC TEST DOCUMENT - NOT PAYABLE."
+      ]
+    },
+    "originalData": {
+      "vendorName": "Civic Equipment",
+      "invoiceNumber": null,
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Invoice number is missing on the document.",
+        "Document marked as SYNTHETIC TEST DOCUMENT - NOT PAYABLE."
+      ]
+    },
+    "issues": [
+      {
+        "field": "invoiceNumber",
+        "message": "Required field missing.",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "extraction",
+        "message": "Invoice number is missing on the document.",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "extraction",
+        "message": "Document marked as SYNTHETIC TEST DOCUMENT - NOT PAYABLE.",
+        "severity": "REVIEW"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "filename": "06-date-conflict.pdf",
+    "status": "NEEDS_REVIEW",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Park Services",
+      "invoiceNumber": "PS-088",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2026-12-01",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Due date is earlier than the issue date."
+      ]
+    },
+    "originalData": {
+      "vendorName": "Park Services",
+      "invoiceNumber": "PS-088",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2026-12-01",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Due date is earlier than the issue date."
+      ]
+    },
+    "issues": [
+      {
+        "field": "dueDate",
+        "message": "Due date is before invoice date.",
+        "severity": "REVIEW"
+      },
+      {
+        "field": "extraction",
+        "message": "Due date is earlier than the issue date.",
+        "severity": "REVIEW"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "filename": "07-multipage.pdf",
+    "status": "NEEDS_REVIEW",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Bridge Repairs",
+      "invoiceNumber": "BR-220",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Multi-page invoice spanning 2 pages."
+      ]
+    },
+    "originalData": {
+      "vendorName": "Bridge Repairs",
+      "invoiceNumber": "BR-220",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Office chairs",
+          "quantity": 5,
+          "unitPrice": 100.0,
+          "amount": 500.0
+        },
+        {
+          "description": "Stationery",
+          "quantity": 2,
+          "unitPrice": 50.0,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": 600.0,
+      "tax": 120.0,
+      "total": 720.0,
+      "extractionNotes": [
+        "Multi-page invoice spanning 2 pages."
+      ]
+    },
+    "issues": [
+      {
+        "field": "extraction",
+        "message": "Multi-page invoice spanning 2 pages.",
+        "severity": "REVIEW"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "filename": "08-low-resolution-scan.jpg",
+    "status": "READY",
+    "extractionState": "AI_EXTRACTED",
+    "data": {
+      "vendorName": "Harbour Cleaning",
+      "invoiceNumber": "HC-991",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Cleaning service",
+          "quantity": 3,
+          "unitPrice": 80.0,
+          "amount": 240.0
+        }
+      ],
+      "subtotal": 240.0,
+      "tax": 48.0,
+      "total": 288.0,
+      "extractionNotes": []
+    },
+    "originalData": {
+      "vendorName": "Harbour Cleaning",
+      "invoiceNumber": "HC-991",
+      "invoiceDate": "2026-12-20",
+      "dueDate": "2027-01-20",
+      "currency": "GBP",
+      "lineItems": [
+        {
+          "description": "Cleaning service",
+          "quantity": 3,
+          "unitPrice": 80.0,
+          "amount": 240.0
+        }
+      ],
+      "subtotal": 240.0,
+      "tax": 48.0,
+      "total": 288.0,
+      "extractionNotes": []
+    },
+    "issues": []
+  }
+]

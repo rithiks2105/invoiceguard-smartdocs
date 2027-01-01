@@ -1,0 +1,58 @@
+[
+  {
+    "file": "01-clean.pdf",
+    "vendorName": "Metro Office Supplies",
+    "invoiceNumber": "INV-1042",
+    "total": 720,
+    "expectedStatus": "READY"
+  },
+  {
+    "file": "02-exact-duplicate.pdf",
+    "vendorName": "Metro Office Supplies",
+    "invoiceNumber": "INV-1042",
+    "total": 720,
+    "expectedStatus": "DUPLICATE (upload after 01)"
+  },
+  {
+    "file": "03-duplicate-reformatted.pdf",
+    "vendorName": "Metro Office Supplies",
+    "invoiceNumber": "inv 1042",
+    "total": 720,
+    "expectedStatus": "DUPLICATE (upload after 01)"
+  },
+  {
+    "file": "04-total-mismatch.pdf",
+    "vendorName": "River Maintenance",
+    "invoiceNumber": "RM-302",
+    "total": 750,
+    "expectedStatus": "NEEDS_REVIEW"
+  },
+  {
+    "file": "05-missing-number.pdf",
+    "vendorName": "Civic Equipment",
+    "invoiceNumber": null,
+    "total": 720,
+    "expectedStatus": "NEEDS_REVIEW"
+  },
+  {
+    "file": "06-date-conflict.pdf",
+    "vendorName": "Park Services",
+    "invoiceNumber": "PS-088",
+    "total": 720,
+    "expectedStatus": "NEEDS_REVIEW"
+  },
+  {
+    "file": "07-multipage.pdf",
+    "vendorName": "Bridge Repairs",
+    "invoiceNumber": "BR-220",
+    "total": 720,
+    "expectedStatus": "READY if both lines extracted"
+  },
+  {
+    "file": "08-low-resolution-scan.jpg",
+    "vendorName": "Harbour Cleaning",
+    "invoiceNumber": "HC-991",
+    "total": 288,
+    "expectedStatus": "READY if legible; otherwise NEEDS_REVIEW"
+  }
+]

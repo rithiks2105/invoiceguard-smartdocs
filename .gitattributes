@@ -1,0 +1,5 @@
+# Invoice fixtures are binary documents; preserve their bytes exactly.
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
